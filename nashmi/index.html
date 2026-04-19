@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجمع تبوك الصحي - الهيكل التنظيمي</title>
+    <!-- html2pdf for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #204975;
+            --secondary: #00a99d;
+            --accent: #e2e8f0;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #cbd5e1;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ----- Login Screen ----- */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .login-banner {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+            object-fit: contain;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .btn {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #003666;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ----- Main Application ----- */
+        #app-screen {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .top-nav {
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .admin-badge {
+            background: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .main-viewport {
+            flex: 1;
+            display: flex;
+            position: relative;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+        }
+
+        /* Zoom Controls */
+        .zoom-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .zoom-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .zoom-btn:hover {
+            background: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        /* ----- Org Chart Area ----- */
+        .chart-container {
+            flex: 1;
+            overflow: hidden;
+            /* Changed from auto to hidden for Pan & Zoom */
+            padding: 40px;
+            display: flex;
+            justify-content: flex-start;
+            /* Fixes left-cutoff in flex */
+            align-items: flex-start;
+            cursor: grab;
+            direction: ltr;
+            /* Important for standard CSS tree structure horizontally */
+            touch-action: none;
+            /* Prevent default touch actions like pinch zoom on mobile to handle it manually if needed */
+        }
+
+        .chart-container:active {
+            cursor: grabbing;
+        }
+
+        /* CSS Tree Layout */
+        .tree {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+            padding-right: 400px;
+            /* Reserve space for absolute positioned Internal Audit branch */
+            padding-bottom: 50px;
+            transform-origin: top center;
+            transition: transform 0.15s ease-out;
+            /* Smooth transition for buttons */
+            will-change: transform;
+        }
+
+        .tree.is-dragging {
+            transition: none;
+            /* Instant follow when dragging */
+        }
+
+        .tree ul {
+            padding-top: 30px;
+            position: relative;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin 0.3s ease-out, padding 0.3s ease-out;
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+            gap: 20px;
+            align-items: flex-start;
+            max-height: 5000px;
+            opacity: 1;
+            overflow: visible;
+        }
+
+        .tree ul.collapsed-list {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin: 0;
+            padding-top: 0;
+            pointer-events: none;
+        }
+
+        .tree li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 30px 0px 0 0px;
+            transition: all 0.5s;
+        }
+
+        /* Connectors */
+        .tree li::before,
+        .tree li::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            border-top: 2px solid var(--border);
+            width: 50%;
+            height: 30px;
+        }
+
+        .tree li::after {
+            right: auto;
+            left: 50%;
+            border-left: 2px solid var(--border);
+        }
+
+        .tree li:only-child::after,
+        .tree li:only-child::before {
+            display: none;
+        }
+
+        .tree li:only-child {
+            padding-top: 0;
+        }
+
+        .tree li:first-child::before,
+        .tree li:last-child::after {
+            border: 0 none;
+        }
+
+        .tree li:last-child::before {
+            border-right: 2px solid var(--border);
+        }
+
+        .tree ul ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid var(--border);
+            width: 0;
+            height: 30px;
+            transform: translateX(-50%);
+        }
+
+        /* --- Vertical Stack for L2 and L3 (Ver-list) --- */
+        .tree ul.ver-list {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 30px;
+        }
+
+        .tree ul.ver-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid var(--border);
+            width: 0;
+            height: 30px;
+            transform: translateX(-50%);
+        }
+
+        .tree ul.ver-list>li {
+            padding: 0;
+            display: flex;
+        }
+
+        .tree ul.ver-list>li::before,
+        .tree ul.ver-list>li::after {
+            display: none;
+        }
+
+        /* Node Item */
+        .node {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            width: 180px;
+            display: inline-block;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.2s ease;
+            direction: rtl;
+            /* RTL text */
+            z-index: 10;
+        }
+
+        /* Level Styles Match PDF & Requested Colors */
+        /* Depth 0, 1 (Board, CEO) and Depth 2 (L1) -> #204975 */
+        .node.level-0,
+        .node.level-1,
+        .node.level-2 {
+            background-color: var(--primary);
+            border-color: #173657;
+            width: 220px;
+        }
+
+        .node.level-0 .node-ar,
+        .node.level-0 .node-en,
+        .node.level-1 .node-ar,
+        .node.level-1 .node-en,
+        .node.level-2 .node-ar,
+        .node.level-2 .node-en {
+            color: white;
+        }
+
+        /* Depth 3 (L2) -> #119DD2 */
+        .node.level-3 {
+            background-color: #119DD2;
+            border-color: #0e85b3;
+            width: 190px;
+        }
+
+        .node.level-3 .node-ar,
+        .node.level-3 .node-en {
+            color: white;
+        }
+
+        /* Depth 4 (L3) -> #CBECFB */
+        .node.level-4 {
+            background-color: #CBECFB;
+            border-color: #a9dcf5;
+            box-shadow: none;
+            width: 170px;
+            padding: 10px;
+        }
+
+        .node.level-4 .node-ar {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e293b;
+        }
+
+        .node.level-4 .node-en {
+            font-size: 11px;
+            color: #334155;
+        }
+
+        .node:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ----------------------------------------- */
+        /* Special Layout for Internal Audit (l1_audit) */
+        /* ----------------------------------------- */
+        #node-ceo {
+            position: relative;
+            z-index: 200;
+            /* Ensure CEO is above the dashed line */
+        }
+
+        #li-l1_audit {
+            position: absolute;
+            left: calc(50% + 140px);
+            /* Slightly closer so it doesn't extend too far right */
+            top: -55px;
+            /* Shifted down to perfectly match the CEO visual center */
+            transform: translateY(-50%);
+            /* Perfectly align vertical center of this whole block with CEO center */
+            padding-top: 0 !important;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            z-index: 100;
+        }
+
+        #node-l1_audit {
+            background-color: #119DD2 !important;
+            border: none !important;
+            /* Flat rectangle, no border */
+            border-radius: 0 !important;
+            /* Sharp corners like image */
+            width: 200px !important;
+            /* Smaller width */
+            padding: 6px 10px !important;
+            /* Narrow padding to make it a flat bar */
+            position: relative;
+        }
+
+        #node-l1_audit .node-ar,
+        #node-l1_audit .node-en {
+            color: white !important;
+            /* Text inside audit is white */
+        }
+
+        #node-l1_audit .toggle-btn {
+            display: none !important;
+        }
+
+        /* Hide toggle for pure flat look */
+
+        /* Remove default connectors */
+        #li-l1_audit::before,
+        #li-l1_audit::after {
+            display: none !important;
+        }
+
+        /* Dashed connecting line to CEO */
+        #li-l1_audit>.node::before {
+            content: '';
+            position: absolute;
+            left: -130px;
+            /* Extend well behind the CEO node */
+            top: 50%;
+            width: 130px;
+            border-top: 3px dashed #64748b;
+            /* Thick visible dashed line */
+            z-index: -1;
+            /* Keep it behind the CEO box */
+            height: 0;
+            border-bottom: none;
+            border-left: none;
+            border-right: none;
+            transform: translateY(-50%);
+        }
+
+        /* Children of Internal Audit stacked to the right */
+        #li-l1_audit>ul {
+            flex-direction: column;
+            padding-top: 0 !important;
+            padding-left: 15px !important;
+            /* Space for bracket */
+            padding-right: 0 !important;
+            gap: 4px;
+            /* Tighter spacing to reduce total height */
+            position: relative;
+            max-height: none !important;
+            opacity: 1 !important;
+        }
+
+        #li-l1_audit>ul::before {
+            /* This is the small horizontal line from .node to bracket */
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 15px;
+            top: 50%;
+            border-top: 4px solid #AFAFAF !important;
+            /* Matching gray solid line */
+            display: block !important;
+            height: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Bracket for Audit children */
+        #li-l1_audit>ul::after {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: calc(100% - 24px);
+            /* Tighter height to match smaller padding */
+            border-top: 3px solid #AFAFAF !important;
+            border-bottom: 3px solid #AFAFAF !important;
+            border-left: 3px solid #AFAFAF !important;
+            border-right: none;
+            z-index: -1;
+        }
+
+        #li-l1_audit>ul>li {
+            padding: 0 !important;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Little connector from bracket to child */
+        #li-l1_audit>ul>li::after {
+            display: none !important;
+        }
+
+        #li-l1_audit>ul>li::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            /* physical left of the child node */
+            top: 50%;
+            width: 5px;
+            border-top: 3px solid #AFAFAF !important;
+            display: block !important;
+            transform: translateY(-50%);
+        }
+
+        /* Style adjustments for L2 specific to Audit to match image */
+        #li-l1_audit>ul>li>.node {
+            background-color: #E6E6E6 !important;
+            /* Light gray to perfectly match image */
+            border: none !important;
+            /* No border for pure flat look */
+            width: 150px !important;
+            /* Even smaller width */
+            min-width: 150px;
+            padding: 4px 6px !important;
+            /* Extremely sleek, flat rectangle */
+            border-radius: 0 !important;
+            /* Sharp corners */
+            box-shadow: none;
+        }
+
+        #li-l1_audit>ul>li>.node .node-ar {
+            font-size: 11px !important;
+            /* Smaller size */
+            font-weight: 700 !important;
+            /* Bolder text to remain legible */
+            color: #1e293b !important;
+            margin-bottom: 0px !important;
+        }
+
+        #li-l1_audit>ul>li>.node .node-en {
+            color: #64748b !important;
+            font-size: 8px !important;
+            /* Smaller size */
+        }
+
+        /* ----------------------------------------- */
+
+        .node-ar {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: var(--text-main);
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .node-en {
+            font-size: 11px;
+            color: var(--text-sub);
+            text-align: center;
+        }
+
+        /* Toggle Button */
+        .toggle-btn {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            z-index: 15;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+            line-height: 1;
+        }
+
+        .toggle-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Admin Controls */
+        .node-actions {
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .node:hover .node-actions {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .action-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+            border: none;
+        }
+
+        .action-dot:hover {
+            background: var(--border);
+        }
+
+        .btn-add {
+            color: var(--success);
+        }
+
+        .btn-del {
+            color: var(--danger);
+        }
+
+        .btn-move {
+            color: var(--warning);
+        }
+
+        /* Drag and Drop visual feedback */
+        .node.dragging {
+            opacity: 0.6;
+            border: 2px dashed #64748b;
+            transform: scale(1.02);
+        }
+
+        .node.drag-over {
+            transform: scale(1.06);
+            border: 3px dashed var(--success);
+            background-color: #f0fdf4;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+            z-index: 100;
+        }
+
+        /* ----- Modals ----- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .modal h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            width: auto;
+        }
+
+        .btn-save {
+            width: auto;
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        /* Note Icon */
+        .note-icon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--warning);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            transition: transform 0.2s;
+        }
+
+        .note-icon:hover {
+            transform: scale(1.15);
+        }
+
+        /* Footer Status */
+        .footer-status {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 24px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: var(--text-sub);
+            gap: 15px;
+            z-index: 100;
+        }
+
+        /* ----- Responsive Mobile ----- */
+        @media (max-width: 650px) {
+            .top-nav {
+                height: auto;
+                padding: 10px 15px;
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .user-controls {
+                width: 100%;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .user-controls>span:nth-child(2) {
+                display: none;
+                /* Hide "مرحباً" to save space on mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <img src="banner.png" alt="تجمع تبوك الصحي" class="login-banner" onerror="this.style.display='none'">
+        <div class="login-box">
+            <h2>تسجيل الدخول</h2>
+            <p style="margin-bottom: 20px; color: var(--text-sub); font-size: 13px;">تجمع تبوك الصحي - الهيكل التنظيمي
+            </p>
+            <div class="input-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password">
+            </div>
+            <div class="error-msg" id="login-error">بيانات الدخول غير صحيحة</div>
+            <button class="btn btn-primary" style="margin-top: 15px;" onclick="attemptLogin()">دخول</button>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen">
+        <nav class="top-nav">
+            <div class="logo-section">
+                <div class="logo-circle">H</div>
+                <div class="title-block">
+                    <div style="font-weight:bold;font-size:16px;">تجمع تبوك الصحي</div>
+                    <div style="font-size:10px;opacity:0.8;">Tabuk Health Cluster</div>
+                </div>
+            </div>
+            <div class="user-controls">
+                <button class="btn"
+                    style="padding:4px 12px;background:var(--secondary);color:white;border:none;width:auto;font-size:12px;"
+                    onclick="exportToPDF()" title="تصدير الهيكل كامل">تصدير PDF</button>
+                <span class="admin-badge" id="role-badge">مُشاهد</span>
+                <span>مرحباً</span>
+                <button class="btn"
+                    style="padding:4px 12px;background:rgba(255,255,255,0.1);color:white;border:none;width:auto;"
+                    onclick="logout()">خروج</button>
+            </div>
+        </nav>
+
+        <div class="main-viewport">
+            <!-- Zoom Controls -->
+            <div class="zoom-controls">
+                <button class="zoom-btn" onclick="zoomIn()" title="تكبير">+</button>
+                <button class="zoom-btn" onclick="resetZoom()" title="الوضع الافتراضي">⟲</button>
+                <button class="zoom-btn" onclick="zoomOut()" title="تصغير">-</button>
+            </div>
+
+            <div class="chart-container" id="chart-container">
+                <div class="tree" id="tree-root">
+                    <!-- Tree will be rendered here -->
+                </div>
+            </div>
+            <div class="footer-status">
+                <span>● حالة النظام: متصل</span>
+                <span>● الهيكل التنظيمي: إصدار محدث</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Node Modal -->
+    <div class="modal-overlay" id="node-modal">
+        <div class="modal">
+            <h3 id="modal-title">إضافة إدارة / قسم</h3>
+            <div class="input-group">
+                <label>الاسم (عربي)</label>
+                <input type="text" id="node-name-ar" dir="rtl">
+            </div>
+            <div class="input-group">
+                <label>الاسم (إنجليزي)</label>
+                <input type="text" id="node-name-en" dir="ltr">
+            </div>
+            <div class="input-group">
+                <label>ملاحظات / مبرر الإضافة</label>
+                <textarea id="node-notes" dir="rtl" rows="3"
+                    style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; resize: vertical;"
+                    placeholder="أدخل هنا أي ملاحظات أو مبررات..."></textarea>
+            </div>
+            <input type="hidden" id="modal-node-id">
+            <input type="hidden" id="modal-action">
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal()">إلغاء</button>
+                <button class="btn btn-save" onclick="saveNode()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal" style="z-index: 2000;">
+        <div class="modal">
+            <h3 id="confirm-title" style="color: var(--danger); margin-bottom: 15px;">تأكيد الإجراء</h3>
+            <p id="confirm-message" style="margin-bottom: 20px; color: var(--text-main); font-size: 14px;">هل أنت متأكد؟
+            </p>
+            <div class="modal-actions" style="margin-top: 10px;">
+                <button class="btn btn-cancel"
+                    onclick="document.getElementById('confirm-modal').style.display='none'">إلغاء</button>
+                <button class="btn btn-save" style="background-color: var(--danger);"
+                    id="confirm-proceed-btn">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Move Node Modal -->
+    <div class="modal-overlay" id="move-modal">
+        <div class="modal">
+            <h3>نقل القسم</h3>
+            <p style="margin-bottom: 15px; font-size: 13px; color: var(--text-sub);">اختر الجهة التي تريد نقل هذا القسم
+                إليها:</p>
+            <div class="input-group">
+                <select id="move-target-select" dir="rtl"
+                    style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit;">
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeMoveModal()">إلغاء</button>
+                <button class="btn btn-save" onclick="applyMove()">نقل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="alert-modal" style="z-index: 2000;">
+        <div class="modal">
+            <p id="alert-message"
+                style="margin-bottom: 20px; color: var(--text-main); font-size: 15px; font-weight: bold; text-align: center;">
+                رسالة تنبيه</p>
+            <div class="modal-actions" style="margin-top: 10px; justify-content: center;">
+                <button class="btn btn-save"
+                    onclick="document.getElementById('alert-modal').style.display='none'">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Initial Data (Tabuk Health Cluster Structure based on PDF) ---
+        const defaultOrgData = {
+            id: "root",
+            nameAr: "المجلس التأسيسي",
+            nameEn: "Regional Board",
+            children: [
+                {
+                    id: "ceo",
+                    nameAr: "الرئيس التنفيذي",
+                    nameEn: "Chief Executive Officer",
+                    children: [
+                        {
+                            id: "l1_audit", nameAr: "المراجعة الداخلية", nameEn: "Internal Audit", children: [
+                                { id: "l2_audit_1", nameAr: "المراجعة التشغيلية", nameEn: "Operational Audit", children: [] },
+                                { id: "l2_audit_2", nameAr: "المراجعة الفنية (الصحة)", nameEn: "Technical Audit Health", children: [] },
+                                { id: "l2_audit_3", nameAr: "الرقابة", nameEn: "Censorship", children: [] }
+                            ]
+                        },
+                        { id: "l1_asst_ceo", nameAr: "مساعد الرئيس التنفيذي", nameEn: "Assistant CEO", children: [] },
+                        {
+                            id: "l1_ceo_office", nameAr: "مكتب الرئيس التنفيذي", nameEn: "CEO Office", children: [
+                                { id: "l2_ceo_1", nameAr: "الوثائق والأرشيف", nameEn: "Documents & Archives", children: [] },
+                                { id: "l2_ceo_2", nameAr: "الشؤون الإدارية", nameEn: "Administration Affairs", children: [] },
+                                { id: "l2_ceo_3", nameAr: "المتابعة", nameEn: "Follow-up", children: [] },
+                                { id: "l2_ceo_4", nameAr: "مؤشرات الأداء", nameEn: "Performance Indicators", children: [] },
+                                { id: "l2_ceo_5", nameAr: "الاتصالات الإدارية", nameEn: "Administrative Communications", children: [] }
+                            ]
+                        },
+                        { id: "l1_advisory", nameAr: "المكتب الاستشاري", nameEn: "Advisory Office", children: [] },
+                        {
+                            id: "l1_supply", nameAr: "الإمداد", nameEn: "Supply Chain", children: [
+                                { id: "l2_sup_1", nameAr: "المستودعات", nameEn: "Warehouses", children: [] },
+                                { id: "l2_sup_2", nameAr: "ضبط الأداء", nameEn: "Performance Setting", children: [] },
+                                { id: "l2_sup_3", nameAr: "التخطيط والاحتياج", nameEn: "Demand Forecasting and Planning", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_legal", nameAr: "الشؤون القانونية", nameEn: "Legal Affairs", children: [
+                                { id: "l2_leg_1", nameAr: "التحقيقات والشكاوى", nameEn: "Investigations and Complaints", children: [] },
+                                { id: "l2_leg_2", nameAr: "القضايا وتنفيذ الأحكام", nameEn: "Cases & Enforcement of Judgments", children: [] },
+                                { id: "l2_leg_3", nameAr: "العقود والاستشارات", nameEn: "Contracts and Consultations", children: [] },
+                                { id: "l2_leg_4", nameAr: "الامتثال", nameEn: "Compliance", children: [] },
+                                { id: "l2_leg_5", nameAr: "الشؤون الإدارية", nameEn: "Administrative Affairs", children: [] }
+                            ]
+                        },
+                        { id: "l1_cyber", nameAr: "الأمن السيبراني", nameEn: "Cybersecurity", children: [] },
+                        {
+                            id: "l1_pmo", nameAr: "الاستراتيجية والتحول ومكتب إدارة المشاريع", nameEn: "Strategy, Transformation & PMO", children: [
+                                { id: "l2_pmo_1", nameAr: "تطوير الاعمال", nameEn: "Business Development", children: [] },
+                                { id: "l2_pmo_2", nameAr: "الاستراتيجية والأداء المؤسسي", nameEn: "Strategy and Corporate Performance", children: [] },
+                                { id: "l2_pmo_3", nameAr: "التحول ومكتب إدارة البرامج", nameEn: "Transformation & Program Management Office", children: [] },
+                                { id: "l2_pmo_4", nameAr: "إدارة المعرفة", nameEn: "Knowledge Management", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_grc", nameAr: "الحوكمة والمخاطر والالتزام", nameEn: "Governance, Risk & Compliance", children: [
+                                { id: "l2_grc_1", nameAr: "الحوكمة والالتزام", nameEn: "Governance & Compliance", children: [] },
+                                { id: "l2_grc_2", nameAr: "إدارة المخاطر", nameEn: "Risk Management", children: [] },
+                                { id: "l2_grc_3", nameAr: "اللجان", nameEn: "Committees", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_comms", nameAr: "التواصل المؤسسي والتغيير", nameEn: "Communication & change Management", children: [
+                                { id: "l2_com_1", nameAr: "إدارة التغيير", nameEn: "Change Management", children: [] },
+                                { id: "l2_com_2", nameAr: "الفعاليات والتوعية الصحية والتسويق", nameEn: "Events & Health Awareness & Marketing", children: [] },
+                                { id: "l2_com_3", nameAr: "الاعلام والعلاقات العامة", nameEn: "Media & Public Relations", children: [] },
+                                { id: "l2_com_4", nameAr: "التطوع الصحي", nameEn: "Health Volunteering", children: [] },
+                                { id: "l2_com_5", nameAr: "الشراكة المجتمعية", nameEn: "Community Participation", children: [] },
+                                { id: "l2_com_6", nameAr: "الإبداع والابتكار", nameEn: "Innovation & creativity", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_health_srv", nameAr: "الخدمات الصحية", nameEn: "Health Services", children: [
+                                {
+                                    id: "l2_hs_1", nameAr: "نموذج الرعاية الصحية", nameEn: "Model of Care", children: [
+                                        { id: "l3_hs_1_1", nameAr: "المعرفة والتغيير في نموذج الرعاية", nameEn: "Knowledge and Change - MoC" },
+                                        { id: "l3_hs_1_2", nameAr: "إدارة مشاريع نموذج الرعاية", nameEn: "Project Management MoC" },
+                                        { id: "l3_hs_1_3", nameAr: "جودة النماذج الصحية", nameEn: "Quality Model of Care" },
+                                        { id: "l3_hs_1_4", nameAr: "أنظمة نموذج الرعاية", nameEn: "MoC Systems" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hs_2", nameAr: "الصحة العامة وخدمة المجتمع", nameEn: "Public Health & Community Health", children: [
+                                        { id: "l3_hs_2_1", nameAr: "إدارة المنافذ", nameEn: "Ports Health Management" },
+                                        { id: "l3_hs_2_2", nameAr: "صحة البيئة والصحة المهنية والحماية من الإشعاع", nameEn: "Environmental, Occupational Health & Radiation Protection" },
+                                        { id: "l3_hs_2_3", nameAr: "البرامج العلاجية", nameEn: "Therapeutic Programs" },
+                                        { id: "l3_hs_2_4", nameAr: "مكافحة العدوى", nameEn: "Infections Control" },
+                                        { id: "l3_hs_2_5", nameAr: "الأمراض المعدية", nameEn: "Infectious Diseases" }
+                                    ]
+                                },
+                                { id: "l2_hs_3", nameAr: "الأداء الاكلينيكي", nameEn: "Clinical Performance", children: [] },
+                                { id: "l2_hs_4", nameAr: "المسارات السريرية", nameEn: "Clinical Service lines", children: [] },
+                                {
+                                    id: "l2_hs_5", nameAr: "الصحة السكانية", nameEn: "Population Health", children: [
+                                        { id: "l3_hs_5_1", nameAr: "إدارة البيانات - الصحة السكانية", nameEn: "Data Management Section - PHM" },
+                                        { id: "l3_hs_5_2", nameAr: "التحليل السكاني", nameEn: "Demographic Analysis" },
+                                        { id: "l3_hs_5_3", nameAr: "التخطيط والسياسات", nameEn: "Planning and Policies" },
+                                        { id: "l3_hs_5_4", nameAr: "التقارير والابحاث", nameEn: "Reports and Researches" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hs_6", nameAr: "الخدمات الطبية المساندة", nameEn: "Medical Allied Services", children: [
+                                        { id: "l3_hs_6_1", nameAr: "التأهيل الطبي والرعاية المديدة", nameEn: "Rehabilitation" },
+                                        { id: "l3_hs_6_2", nameAr: "التغذية العلاجية", nameEn: "Clinical Nutrition" },
+                                        { id: "l3_hs_6_3", nameAr: "الرعاية الصيدلية", nameEn: "Pharmaceutical Care" },
+                                        { id: "l3_hs_6_4", nameAr: "الأشعة", nameEn: "Radiology" },
+                                        { id: "l3_hs_6_5", nameAr: "المختبرات وبنوك الدم", nameEn: "Laboratories & blood banks" },
+                                        { id: "l3_hs_6_6", nameAr: "الصحة النفسية والاجتماعية", nameEn: "Social Health & Mental" },
+                                        { id: "l3_hs_6_7", nameAr: "الطب المنزلي", nameEn: "Homecare" },
+                                        { id: "l3_hs_6_8", nameAr: "العلاج التنفسي", nameEn: "Respiratory Therapy" },
+                                        { id: "l3_hs_6_9", nameAr: "البصريات", nameEn: "Optometry" },
+                                        { id: "l3_hs_6_10", nameAr: "التغذية العامة", nameEn: "General Nutrition" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hs_7", nameAr: "التمريض", nameEn: "Nursing", children: [
+                                        { id: "l3_hs_7_1", nameAr: "الرعاية التمريضية", nameEn: "Nursing Care" },
+                                        { id: "l3_hs_7_2", nameAr: "الشؤون الإدارية ومركز المعلومات", nameEn: "Administration Affairs & Information Center" },
+                                        { id: "l3_hs_7_3", nameAr: "التدريب والتعليم التمريضي والبحوث التمريضية", nameEn: "Training, Nursing Education & Nursing researches" },
+                                        { id: "l3_hs_7_4", nameAr: "الجودة التمريضية", nameEn: "Nursing Quality" },
+                                        { id: "l3_hs_7_5", nameAr: "التخطيط التمريضي", nameEn: "Nursing Planning" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "l1_hcd", nameAr: "تقديم الرعاية الصحية", nameEn: "Health Care Delivery", children: [
+                                {
+                                    id: "l2_hcd_1", nameAr: "المستشفيات المرجعية والمراكز المتخصصة", nameEn: "Specialized Centers & Tertiary Hospitals", children: [
+                                        { id: "l3_hcd_1_1", nameAr: "الوفيات", nameEn: "Death" },
+                                        { id: "l3_hcd_1_2", nameAr: "الطب الاتصالي", nameEn: "Telehealth" },
+                                        { id: "l3_hcd_1_3", nameAr: "مراقبة المواعيد", nameEn: "Appointments Monitoring" },
+                                        { id: "l3_hcd_1_4", nameAr: "الاسنان", nameEn: "Dental" }
+                                    ]
+                                },
+                                { id: "l2_hcd_2", nameAr: "المستشفيات العامة والطرفية", nameEn: "General & Peripheral Hospitals", children: [] },
+                                {
+                                    id: "l2_hcd_3", nameAr: "مراكز الرعاية الصحية الأولية", nameEn: "Primary Health Care Centers", children: [
+                                        { id: "l3_hcd_3_1", nameAr: "الخدمات الطبية", nameEn: "Medical Services" },
+                                        { id: "l3_hcd_3_2", nameAr: "الشؤون الإدارية للمراكز", nameEn: "Administrative Affairs" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hcd_4", nameAr: "الطوارئ والتنسيق الطبي", nameEn: "Emergency & Medical Coordination", children: [
+                                        { id: "l3_hcd_4_1", nameAr: "الطاقة الاستيعابية", nameEn: "Bed Capacity" },
+                                        { id: "l3_hcd_4_2", nameAr: "الأزمات والكوارث", nameEn: "Crisis & Disaster" },
+                                        { id: "l3_hcd_4_3", nameAr: "الاحالات والتنسيق الطبي", nameEn: "Medical Referrals & Coordination" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "l1_qp", nameAr: "الجودة والأداء", nameEn: "Quality & Performance", children: [
+                                {
+                                    id: "l2_qp_1", nameAr: "المخاطر وسلامة المرضى", nameEn: "Clinical Risks & Safety", children: [
+                                        { id: "l3_qp_1_1", nameAr: "مخاطر إكلينيكية", nameEn: "Clinical risks" },
+                                        { id: "l3_qp_1_2", nameAr: "سلامة المرضى", nameEn: "Patient Safety" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_qp_2", nameAr: "الجودة والاعتماد", nameEn: "Quality & Accreditation", children: [
+                                        { id: "l3_qp_2_1", nameAr: "تطوير وضبط الوثائق", nameEn: "Document Development & Control" },
+                                        { id: "l3_qp_2_2", nameAr: "الاعتماد", nameEn: "Accreditation" },
+                                        { id: "l3_qp_2_3", nameAr: "التميز المؤسسي", nameEn: "Institutional Excellence" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_qp_3", nameAr: "تجربة المستفيد", nameEn: "Patient Experience", children: [
+                                        { id: "l3_qp_3_1", nameAr: "قياس وتحسين تجربة المريض", nameEn: "Patient Satisfaction Measurement & Experience Improvement" },
+                                        { id: "l3_qp_3_2", nameAr: "البلاغات والشكاوى", nameEn: "Complaints Management of Patient Experience" },
+                                        { id: "l3_qp_3_3", nameAr: "حقوق المرضى", nameEn: "Patients Rights" },
+                                        { id: "l3_qp_3_4", nameAr: "بلاغات 937", nameEn: "Management 937" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_qp_4", nameAr: "الأداء والمخرجات", nameEn: "Performance & Outcomes", children: [
+                                        { id: "l3_qp_4_1", nameAr: "مؤشرات الأداء الرئيسية", nameEn: "Key Performance Indicators" },
+                                        { id: "l3_qp_4_2", nameAr: "المراجعة السريرية", nameEn: "Clinical Audit" },
+                                        { id: "l3_qp_4_3", nameAr: "تحليل البيانات ومشاريع التحسين", nameEn: "Data Analysis & Improvement project" }
+                                    ]
+                                },
+                                { id: "l2_qp_5", nameAr: "الزائر السري", nameEn: "Secret Shopper", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_ops", nameAr: "التشغيل", nameEn: "Operations", children: [
+                                {
+                                    id: "l2_ops_1", nameAr: "العقود والمشتريات", nameEn: "Procurement & Contracts", children: [
+                                        { id: "l3_ops_1_1", nameAr: "مكتب الاستثمار", nameEn: "Investment Office" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ops_2", nameAr: "الصيانة", nameEn: "Maintenance", children: [
+                                        { id: "l3_ops_2_1", nameAr: "الصيانة العامة", nameEn: "General Maintenance" },
+                                        { id: "l3_ops_2_2", nameAr: "صيانة الأجهزة الطبية", nameEn: "Biomedical Maintenance" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ops_3", nameAr: "الشؤون الهندسية", nameEn: "Engineering", children: [
+                                        { id: "l3_ops_3_1", nameAr: "المنشآت", nameEn: "Facilities Projects" },
+                                        { id: "l3_ops_3_2", nameAr: "المشاريع الهندسية", nameEn: "Engineering Projects" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ops_4", nameAr: "الخدمات المساندة", nameEn: "Support Services", children: [
+                                        { id: "l3_ops_4_1", nameAr: "الخدمات العامة والنقل", nameEn: "General Services & Transportation Department" },
+                                        { id: "l3_ops_4_2", nameAr: "الإسكان", nameEn: "Housing" },
+                                        { id: "l3_ops_4_3", nameAr: "النفايات الطبية", nameEn: "Medical Waste" },
+                                        { id: "l3_ops_4_4", nameAr: "التجهيزات", nameEn: "Equipment" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ops_5", nameAr: "الأمن والسلامة", nameEn: "Security and Safety", children: [
+                                        { id: "l3_ops_5_1", nameAr: "الامن", nameEn: "Security" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "l1_dig", nameAr: "الصحة الرقمية", nameEn: "Digital Health", children: [
+                                { id: "l2_dig_1", nameAr: "الاستراتيجية الرقمية والبنية المؤسسية", nameEn: "Digital Strategy & Architecture", children: [] },
+                                {
+                                    id: "l2_dig_2", nameAr: "البنية التحتية والتشغيل", nameEn: "Infrastructure & Operation", children: [
+                                        { id: "l3_dig_2_1", nameAr: "أمن المعلومات", nameEn: "Information Security" },
+                                        { id: "l3_dig_2_2", nameAr: "الدعم الفني والشبكات", nameEn: "Technical Support and Networks" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_dig_3", nameAr: "المعلوماتية الصحية", nameEn: "Health Informatics Management", children: [
+                                        { id: "l3_dig_3_1", nameAr: "المعلومات السريرية", nameEn: "Clinical Information" },
+                                        { id: "l3_dig_3_2", nameAr: "المعلومات الصحية", nameEn: "Health information" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_dig_4", nameAr: "مكتب البيانات", nameEn: "Data Office", children: [
+                                        { id: "l3_dig_4_1", nameAr: "ذكاء الاعمال", nameEn: "Business Intelligence" },
+                                        { id: "l3_dig_4_2", nameAr: "ادارة البيانات", nameEn: "Data Management" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_dig_5", nameAr: "حلول الأعمال", nameEn: "Business Solutions", children: [
+                                        { id: "l3_dig_5_1", nameAr: "تطبيقات الأعمال", nameEn: "Business Applications" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "l1_fin", nameAr: "المالية", nameEn: "Finance", children: [
+                                { id: "l2_fin_1", nameAr: "التحول المالي", nameEn: "Finance Transformation", children: [] },
+                                {
+                                    id: "l2_fin_2", nameAr: "مركز السجلات وخدمات الاعمال", nameEn: "Business Services & Records Center", children: [
+                                        { id: "l3_fin_2_1", nameAr: "الرقابة المالية", nameEn: "Financial Control" },
+                                        { id: "l3_fin_2_2", nameAr: "الأنظمة المالية والأرشفة", nameEn: "Financial Systems & Archiving" },
+                                        { id: "l3_fin_2_3", nameAr: "مراقبة المخزون", nameEn: "Inventory Control" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_fin_3", nameAr: "إدارة الإيرادات", nameEn: "Revenue Management", children: [
+                                        { id: "l3_fin_3_1", nameAr: "إدارة دورة الإيرادات", nameEn: "Revenue Cycle Management" },
+                                        { id: "l3_fin_3_2", nameAr: "الاستثمارات", nameEn: "Investments" },
+                                        { id: "l3_fin_3_3", nameAr: "العقود", nameEn: "Contracts" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_fin_4", nameAr: "كفاءة الإنفاق", nameEn: "Expenditure Optimization", children: [
+                                        { id: "l3_fin_4_1", nameAr: "تقدير التكاليف", nameEn: "Cost Estimation" },
+                                        { id: "l3_fin_4_2", nameAr: "كفاءة الإنفاق", nameEn: "Expenditure Optimization" },
+                                        { id: "l3_fin_4_3", nameAr: "الدراسات الاكتوارية", nameEn: "Actuarial Studies" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_fin_5", nameAr: "العمليات المالية", nameEn: "Financial Operations", children: [
+                                        { id: "l3_fin_5_1", nameAr: "حساب المدفوعات", nameEn: "Accounts Payable" },
+                                        { id: "l3_fin_5_2", nameAr: "حسابات المستحقات", nameEn: "Accounts Receivable" },
+                                        { id: "l3_fin_5_3", nameAr: "المحاسبة العامة", nameEn: "General Accounting" },
+                                        { id: "l3_fin_5_4", nameAr: "الأصول الثابتة", nameEn: "Fixed Assets Section" },
+                                        { id: "l3_fin_5_5", nameAr: "الخزانة", nameEn: "Treasury Section" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_fin_6", nameAr: "الميزانية والتخطيط المالي", nameEn: "Budget & Financial Planning", children: [
+                                        { id: "l3_fin_6_1", nameAr: "الميزانية", nameEn: "Budget" },
+                                        { id: "l3_fin_6_2", nameAr: "التخطيط المالي", nameEn: "Financial Planning" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "l1_hr", nameAr: "الموارد البشرية", nameEn: "Human Resources", children: [
+                                {
+                                    id: "l2_hr_1", nameAr: "عمليات الموارد البشرية", nameEn: "HR Operations", children: [
+                                        { id: "l3_hr_1_1", nameAr: "خدمات الموارد البشرية", nameEn: "HR Services" },
+                                        { id: "l3_hr_1_2", nameAr: "أنظمة الموارد البشرية", nameEn: "HR Systems" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hr_2", nameAr: "التوظيف", nameEn: "Recruitment", children: [
+                                        { id: "l3_hr_2_1", nameAr: "التوظيف المحلي", nameEn: "Local Recruitment" },
+                                        { id: "l3_hr_2_2", nameAr: "التوظيف الدولي", nameEn: "International Recruitment" },
+                                        { id: "l3_hr_2_3", nameAr: "خدمات حركة الموظفين", nameEn: "Employee Mobility Services" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hr_3", nameAr: "تخطيط وتطوير الموارد البشرية", nameEn: "HR Planning & Development", children: [
+                                        { id: "l3_hr_3_1", nameAr: "تخطيط القوى العاملة", nameEn: "Workforce Planning" },
+                                        { id: "l3_hr_3_2", nameAr: "التطوير التنظيمي", nameEn: "Organizational Development" },
+                                        { id: "l3_hr_3_3", nameAr: "إدارة الأداء وتخطيط التعاقب الوظيفي", nameEn: "Performance & Succession Planning" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hr_4", nameAr: "التواصل الداخلي", nameEn: "Internal Communication", children: [
+                                        { id: "l3_hr_4_1", nameAr: "صوت الموظف", nameEn: "Employee Voice" },
+                                        { id: "l3_hr_4_2", nameAr: "الارتباط الوظيفي", nameEn: "Employee engagement" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_hr_5", nameAr: "الرواتب", nameEn: "Payroll", children: [
+                                        { id: "l3_hr_5_1", nameAr: "الرواتب", nameEn: "Payroll" },
+                                        { id: "l3_hr_5_2", nameAr: "البدلات", nameEn: "Allowances" }
+                                    ]
+                                },
+                                { id: "l2_hr_6", nameAr: "انتظام الدوام", nameEn: "Attendance", children: [] }
+                            ]
+                        },
+                        {
+                            id: "l1_ata", nameAr: "الشؤون الأكاديمية والتدريب والبحث", nameEn: "ATA & Research", children: [
+                                {
+                                    id: "l2_ata_1", nameAr: "الاكاديمية الطبية", nameEn: "Medical Academy", children: [
+                                        { id: "l3_ata_1_1", nameAr: "البرامج الاكاديمية", nameEn: "Academic Programs" },
+                                        { id: "l3_ata_1_2", nameAr: "التقييم والتطوير الأكاديمي", nameEn: "Academic Assessment & Development" },
+                                        { id: "l3_ata_1_3", nameAr: "الشراكات والتخطيط الأكاديمي", nameEn: "Academic Partnerships & Planning" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ata_2", nameAr: "الشؤون الاكاديمية", nameEn: "Academic Affairs", children: [
+                                        { id: "l3_ata_2_1", nameAr: "الابتعاث والإيفاد", nameEn: "Scholarship & Dispatch" },
+                                        { id: "l3_ata_2_2", nameAr: "التدريب الفني الإكلينيكي العام", nameEn: "General & Clinical Training" },
+                                        { id: "l3_ata_2_3", nameAr: "التدريب الإداري والفني والقيادي", nameEn: "Administrative & Leadership Training and Department" },
+                                        { id: "l3_ata_2_4", nameAr: "التعاون الأكاديمي والدعم", nameEn: "Academic Collaboration & support" },
+                                        { id: "l3_ata_2_5", nameAr: "عمليات وتخطيط التدريب", nameEn: "Academic Affairs Operations & Planning" }
+                                    ]
+                                },
+                                {
+                                    id: "l2_ata_3", nameAr: "البحوث والدراسات", nameEn: "Research and Studies", children: [
+                                        { id: "l3_ata_3_1", nameAr: "البحوث والدراسات", nameEn: "Research and Studies" },
+                                        { id: "l3_ata_3_2", nameAr: "لجنة أخلاقيات البحوث", nameEn: "Institutional Review Board" },
+                                        { id: "l3_ata_3_3", nameAr: "تطوير البحوث والشراكات", nameEn: "Research Development & Partnerships" }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // --- 2. State Variables ---
+        let currentRole = null;
+        let orgData = null;
+        let draggedNodeId = null;
+        const collapsedNodes = new Set();
+
+        // --- 3. Initialization ---
+        function collapseAllNodes(node, depth = 0) {
+            collapsedNodes.add(node.id);
+            if (node.children) {
+                node.children.forEach(c => collapseAllNodes(c, depth + 1));
+            }
+        }
+
+        function init() {
+            const savedData = localStorage.getItem('tabukOrgDataV2');
+            if (savedData) {
+                orgData = JSON.parse(savedData);
+            } else {
+                orgData = JSON.parse(JSON.stringify(defaultOrgData));
+            }
+
+            // Always start fully collapsed to show section by section smoothly
+            collapsedNodes.clear();
+            collapseAllNodes(orgData, 0);
+
+            const savedRole = sessionStorage.getItem('tabukRole');
+            if (savedRole) {
+                currentRole = savedRole;
+                showApp();
+            } else {
+                renderChart(); // ensure it renders to measure sizes even if logged out, or just let showApp handle
+            }
+
+            // Auto center on root after a slight delay
+            setTimeout(() => centerNode('root'), 100);
+        }
+
+        // --- 4. Auth Functions ---
+        function attemptLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('login-error');
+
+            if (user === 'user' && pass === 'user123') {
+                currentRole = 'user';
+            } else if (user === 'admin' && pass === 'admin123') {
+                currentRole = 'admin';
+            } else {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+            sessionStorage.setItem('tabukRole', currentRole);
+            showApp();
+        }
+
+        function exportToPDF() {
+            // First, briefly unfold all branches to capture everything, ignoring collapsed ones
+            const previousCollapsed = new Set(collapsedNodes);
+            collapsedNodes.clear();
+            renderChart();
+
+            // Adjust zoom to prevent cropping
+            const oldScale = currentScale;
+            const oldX = translateX;
+            const oldY = translateY;
+
+            currentScale = 1;
+            translateX = 0;
+            translateY = 0;
+            updateTransform();
+
+            // Show a waiting indicator visually
+            document.getElementById('tree-root').style.opacity = '0.7';
+
+            setTimeout(() => {
+                const element = document.getElementById('tree-root');
+                const opt = {
+                    margin: 1,
+                    filename: 'الهيكل_التنظيمي.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false },
+                    jsPDF: { unit: 'in', format: 'a3', orientation: 'landscape' }
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    // Restore state
+                    document.getElementById('tree-root').style.opacity = '1';
+                    previousCollapsed.forEach(id => collapsedNodes.add(id));
+                    currentScale = oldScale;
+                    translateX = oldX;
+                    translateY = oldY;
+                    renderChart();
+                    updateTransform();
+                }).catch(err => {
+                    console.error("PDF Export Error:", err);
+                    document.getElementById('tree-root').style.opacity = '1';
+                });
+            }, 600); // 600ms is sufficient to let css transitions finish expanding before capturing
+        }
+
+        function logout() {
+            currentRole = null;
+            sessionStorage.removeItem('tabukRole');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('app-screen').style.display = 'none';
+        }
+
+        function showApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'flex';
+
+            const badge = document.getElementById('role-badge');
+            if (currentRole === 'admin') {
+                badge.innerText = 'المدير | Admin';
+                badge.style.background = 'var(--secondary)';
+                badge.style.color = 'white';
+            } else {
+                badge.innerText = 'مُشاهد | Viewer';
+                badge.style.background = 'var(--border)';
+                badge.style.color = 'var(--text-main)';
+            }
+
+            renderChart();
+        }
+
+        // --- 5. Render Logic ---
+        function renderChart() {
+            const container = document.getElementById('tree-root');
+            container.innerHTML = '';
+
+            const ul = document.createElement('ul');
+            ul.appendChild(createNodeElement(orgData, 0));
+            container.appendChild(ul);
+        }
+
+        function createNodeElement(nodeData, depth = 0) {
+            const li = document.createElement('li');
+            li.id = `li-${nodeData.id}`;
+
+            const nodeDiv = document.createElement('div');
+            nodeDiv.className = `node level-${Math.min(depth, 4)}`;
+            nodeDiv.id = `node-${nodeData.id}`;
+            nodeDiv.innerHTML = `
+                <div class="node-ar" dir="rtl">${nodeData.nameAr}</div>
+                <div class="node-en" dir="ltr">${nodeData.nameEn}</div>
+            `;
+
+            if (nodeData.note) {
+                const noteIcon = document.createElement('div');
+                noteIcon.className = 'note-icon';
+                noteIcon.innerHTML = '📝';
+                noteIcon.title = 'توجد ملاحظات / مبرر';
+                noteIcon.onclick = (e) => {
+                    e.stopPropagation();
+                    showAlert("ملاحظات القسم:\\n\\n" + nodeData.note);
+                };
+                nodeDiv.appendChild(noteIcon);
+            }
+
+            if (currentRole === 'admin') {
+                const controls = document.createElement('div');
+                controls.className = 'node-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'action-dot';
+                editBtn.title = 'تعديل';
+                editBtn.innerHTML = '✎';
+                editBtn.onclick = (e) => { e.stopPropagation(); openModal('edit', nodeData.id); };
+                controls.appendChild(editBtn);
+
+                const addBtn = document.createElement('button');
+                addBtn.className = 'action-dot btn-add';
+                addBtn.title = 'إضافة';
+                addBtn.innerHTML = '＋';
+                addBtn.onclick = (e) => { e.stopPropagation(); openModal('add', nodeData.id); };
+                controls.appendChild(addBtn);
+
+                if (nodeData.id !== 'root') {
+                    const moveBtn = document.createElement('button');
+                    moveBtn.className = 'action-dot btn-move';
+                    moveBtn.title = 'نقل';
+                    moveBtn.innerHTML = '↹';
+                    moveBtn.onclick = (e) => { e.stopPropagation(); openMoveModal(nodeData.id); };
+                    controls.appendChild(moveBtn);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'action-dot btn-del';
+                    delBtn.title = 'حذف';
+                    delBtn.innerHTML = '✕';
+                    delBtn.onclick = (e) => { e.stopPropagation(); deleteNode(nodeData.id); };
+                    controls.appendChild(delBtn);
+                }
+                nodeDiv.appendChild(controls);
+
+                if (nodeData.id !== 'root') {
+                    nodeDiv.setAttribute('draggable', 'true');
+                    nodeDiv.addEventListener('dragstart', (e) => handleDragStart(e, nodeData.id));
+                    nodeDiv.addEventListener('dragend', handleDragEnd);
+                }
+
+                nodeDiv.addEventListener('dragover', handleDragOver);
+                nodeDiv.addEventListener('dragleave', handleDragLeave);
+                nodeDiv.addEventListener('drop', (e) => handleDrop(e, nodeData.id));
+            }
+
+            li.appendChild(nodeDiv);
+
+            if (nodeData.children && nodeData.children.length > 0) {
+                const childUl = document.createElement('ul');
+                if (depth >= 2) childUl.classList.add('ver-list');
+
+                const isCollapsed = collapsedNodes.has(nodeData.id);
+                if (isCollapsed) {
+                    childUl.classList.add('collapsed-list');
+                }
+
+                const toggleBtn = document.createElement('div');
+                toggleBtn.className = 'toggle-btn';
+                toggleBtn.innerHTML = isCollapsed ? '+' : '−';
+                toggleBtn.title = isCollapsed ? 'إظهار الأقسام' : 'إخفاء الأقسام';
+                toggleBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (isCollapsed) {
+                        collapsedNodes.delete(nodeData.id);
+                    } else {
+                        collapsedNodes.add(nodeData.id);
+                    }
+                    renderChart();
+
+                    if (isCollapsed) {
+                        // We just expanded it (it was collapsed), so center it smoothly
+                        centerNode(nodeData.id);
+                    }
+                };
+                nodeDiv.appendChild(toggleBtn);
+
+                // Allow tapping the node body to toggle in viewer mode or even admin mode (unless dragging/editing)
+                nodeDiv.style.cursor = 'pointer';
+                nodeDiv.onclick = (e) => {
+                    if (e.target.tagName.toLowerCase() !== 'button' && !e.target.closest('.node-actions') && e.target !== toggleBtn) {
+                        toggleBtn.click();
+                    }
+                };
+
+                nodeData.children.forEach(child => {
+                    childUl.appendChild(createNodeElement(child, depth + 1));
+                });
+                li.appendChild(childUl);
+            } else {
+                // If it's a leaf node, maybe don't change the cursor, but keep it consistent
+                nodeDiv.onclick = (e) => { e.stopPropagation(); };
+            }
+
+            return li;
+        }
+
+        // --- 6. Data Manipulation Logic ---
+        function saveToStorage() {
+            localStorage.setItem('tabukOrgDataV2', JSON.stringify(orgData));
+            renderChart();
+        }
+
+        function findNodeAndParent(id, current = orgData, parent = null) {
+            if (current.id === id) return { node: current, parent: parent };
+            if (current.children) {
+                for (let i = 0; i < current.children.length; i++) {
+                    const result = findNodeAndParent(id, current.children[i], current);
+                    if (result) return result;
+                }
+            }
+            return null;
+        }
+
+        // --- 7. Modals (Add / Edit) ---
+        function openModal(action, nodeId) {
+            document.getElementById('node-modal').style.display = 'flex';
+            document.getElementById('modal-action').value = action;
+            document.getElementById('modal-node-id').value = nodeId;
+
+            const nameArInput = document.getElementById('node-name-ar');
+            const nameEnInput = document.getElementById('node-name-en');
+            const notesInput = document.getElementById('node-notes');
+
+            if (action === 'edit') {
+                document.getElementById('modal-title').innerText = 'تعديل الإدارة / القسم';
+                const { node } = findNodeAndParent(nodeId);
+                nameArInput.value = node.nameAr || '';
+                nameEnInput.value = node.nameEn || '';
+                notesInput.value = node.note || '';
+            } else {
+                document.getElementById('modal-title').innerText = 'إضافة إدارة / قسم جديد';
+                nameArInput.value = '';
+                nameEnInput.value = '';
+                notesInput.value = '';
+            }
+            nameArInput.focus();
+        }
+
+        function closeModal() {
+            document.getElementById('node-modal').style.display = 'none';
+        }
+
+        function showAlert(msg) {
+            document.getElementById('alert-message').innerText = msg;
+            document.getElementById('alert-modal').style.display = 'flex';
+        }
+
+        let pendingDeleteId = null;
+
+        function showConfirm(msg, onConfirm) {
+            document.getElementById('confirm-message').innerText = msg;
+            document.getElementById('confirm-modal').style.display = 'flex';
+
+            const btn = document.getElementById('confirm-proceed-btn');
+            // Remove old event listeners by cloning
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+
+            newBtn.onclick = function () {
+                document.getElementById('confirm-modal').style.display = 'none';
+                onConfirm();
+            };
+        }
+
+        let nodeToMoveId = null;
+
+        function openMoveModal(nodeId) {
+            nodeToMoveId = nodeId;
+            const select = document.getElementById('move-target-select');
+            select.innerHTML = '';
+
+            // Build options hierarchy
+            function addOptions(node, depth = 0) {
+                // Skip the moved node and its children (cannot move into itself)
+                if (node.id === nodeId) return;
+
+                const option = document.createElement('option');
+                option.value = node.id;
+                // Add non-breaking spaces for indentation
+                option.innerHTML = '&nbsp;'.repeat(depth * 4) + (depth > 0 ? '└ ' : '') + node.nameAr;
+                select.appendChild(option);
+
+                if (node.children) {
+                    node.children.forEach(child => addOptions(child, depth + 1));
+                }
+            }
+
+            addOptions(orgData);
+            document.getElementById('move-modal').style.display = 'flex';
+        }
+
+        function closeMoveModal() {
+            document.getElementById('move-modal').style.display = 'none';
+            nodeToMoveId = null;
+        }
+
+        function applyMove() {
+            const targetId = document.getElementById('move-target-select').value;
+            if (!targetId || !nodeToMoveId) {
+                closeMoveModal();
+                return;
+            }
+
+            const draggedData = findNodeAndParent(nodeToMoveId);
+            const targetData = findNodeAndParent(targetId);
+
+            if (isDescendant(draggedData.node, targetId)) {
+                showAlert('لا يمكن نقل إدارة لتصبح فرعاً من الأقسام التابعة لها!');
+                closeMoveModal();
+                return;
+            }
+
+            // Remove from old parent
+            if (draggedData.parent) {
+                draggedData.parent.children = draggedData.parent.children.filter(c => c.id !== nodeToMoveId);
+            }
+
+            // Add to new parent
+            if (!targetData.node.children) targetData.node.children = [];
+            targetData.node.children.push(draggedData.node);
+
+            saveToStorage();
+            closeMoveModal();
+        }
+
+        function saveNode() {
+            const action = document.getElementById('modal-action').value;
+            const nodeId = document.getElementById('modal-node-id').value;
+            const nameAr = document.getElementById('node-name-ar').value.trim();
+            const nameEn = document.getElementById('node-name-en').value.trim();
+            const noteVal = document.getElementById('node-notes').value.trim();
+
+            if (!nameAr || !nameEn) {
+                showAlert('الرجاء إدخال الاسم باللغتين');
+                return;
+            }
+
+            const { node } = findNodeAndParent(nodeId);
+
+            if (action === 'edit') {
+                node.nameAr = nameAr;
+                node.nameEn = nameEn;
+                if (noteVal) node.note = noteVal;
+                else delete node.note;
+            } else if (action === 'add') {
+                if (!node.children) node.children = [];
+                const newNode = {
+                    id: 'n_' + Date.now(),
+                    nameAr: nameAr,
+                    nameEn: nameEn,
+                    children: []
+                };
+                if (noteVal) newNode.note = noteVal;
+                node.children.push(newNode);
+            }
+
+            saveToStorage();
+            closeModal();
+        }
+
+        function deleteNode(nodeId) {
+            showConfirm('هل أنت متأكد من حذف هذا القسم؟ سيتم حذف كافة الأقسام الفرعية التابعة له.', () => {
+                const result = findNodeAndParent(nodeId);
+                if (result && result.parent) {
+                    result.parent.children = result.parent.children.filter(child => child.id !== nodeId);
+                    saveToStorage();
+                }
+            });
+        }
+
+        // --- 8. Drag and Drop Logic ---
+        function handleDragStart(e, nodeId) {
+            draggedNodeId = nodeId;
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', nodeId);
+            setTimeout(() => e.target.classList.add('dragging'), 0);
+        }
+
+        function handleDragEnd(e) {
+            draggedNodeId = null;
+            e.target.classList.remove('dragging');
+            document.querySelectorAll('.node').forEach(el => el.classList.remove('drag-over'));
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+
+            const targetNode = e.currentTarget;
+            if (draggedNodeId && targetNode.id !== `node-${draggedNodeId}`) {
+                targetNode.classList.add('drag-over');
+            }
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function isDescendant(parent, maybeChildId) {
+            if (!parent.children) return false;
+            for (let child of parent.children) {
+                if (child.id === maybeChildId) return true;
+                if (isDescendant(child, maybeChildId)) return true;
+            }
+            return false;
+        }
+
+        function handleDrop(e, targetNodeId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+
+            if (!draggedNodeId || draggedNodeId === targetNodeId) return;
+
+            const draggedData = findNodeAndParent(draggedNodeId);
+            const targetData = findNodeAndParent(targetNodeId);
+
+            if (isDescendant(draggedData.node, targetNodeId)) {
+                showAlert('لا يمكن نقل إدارة لتصبح فرعاً من الأقسام التابعة لها!');
+                return;
+            }
+
+            if (draggedData.parent) {
+                draggedData.parent.children = draggedData.parent.children.filter(c => c.id !== draggedNodeId);
+            }
+
+            if (!targetData.node.children) targetData.node.children = [];
+            targetData.node.children.push(draggedData.node);
+
+            saveToStorage();
+        }
+
+        // --- 9. Pan and Zoom Logic (Scale Transform & Touch Support) ---
+        let currentScale = 1;
+        let translateX = 0;
+        let translateY = 0;
+        let isPanning = false;
+        let pStartX = 0;
+        let pStartY = 0;
+
+        // Touch states
+        let initialPinchDistance = null;
+        let initialScale = 1;
+
+        const chartContainer = document.getElementById('chart-container');
+        const treeRootContainer = document.getElementById('tree-root');
+
+        function updateTransform() {
+            treeRootContainer.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
+        }
+
+        // --- Mouse Events ---
+        chartContainer.addEventListener('mousedown', (e) => {
+            // Ignore if clicking on nodes, buttons, or inputs to allow features
+            if (e.target.closest('button') || e.target.closest('.node-actions') || e.target.closest('.node[draggable="true"]')) return;
+
+            isPanning = true;
+            pStartX = e.clientX - translateX;
+            pStartY = e.clientY - translateY;
+            chartContainer.style.cursor = 'grabbing';
+            treeRootContainer.classList.add('is-dragging');
+        });
+
+        chartContainer.addEventListener('mousemove', (e) => {
+            if (!isPanning) return;
+            e.preventDefault();
+            translateX = e.clientX - pStartX;
+            translateY = e.clientY - pStartY;
+            updateTransform();
+        });
+
+        function stopPanning() {
+            if (isPanning) {
+                isPanning = false;
+                chartContainer.style.cursor = 'grab';
+                treeRootContainer.classList.remove('is-dragging');
+            }
+        }
+
+        chartContainer.addEventListener('mouseup', stopPanning);
+        chartContainer.addEventListener('mouseleave', stopPanning);
+
+        chartContainer.addEventListener('wheel', (e) => {
+            e.preventDefault(); // Stop page scrolling
+            const zoomIntensity = 0.05;
+            const wheel = e.deltaY < 0 ? 1 : -1;
+
+            let newScale = currentScale * (1 + wheel * zoomIntensity);
+            newScale = Math.min(Math.max(0.15, newScale), 4); // Min 15%, Max 400%
+
+            currentScale = newScale;
+            updateTransform();
+        }, { passive: false });
+
+        // --- Touch Events (Mobile Support) ---
+        chartContainer.addEventListener('touchstart', (e) => {
+            if (e.target.closest('button') || e.target.closest('.node-actions')) return;
+
+            if (e.touches.length === 1) {
+                isPanning = true;
+                pStartX = e.touches[0].clientX - translateX;
+                pStartY = e.touches[0].clientY - translateY;
+                treeRootContainer.classList.add('is-dragging');
+            } else if (e.touches.length === 2) {
+                isPanning = false;
+                initialPinchDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                initialScale = currentScale;
+            }
+        }, { passive: false });
+
+        chartContainer.addEventListener('touchmove', (e) => {
+            if (e.target.closest('button') || e.target.closest('.node-actions')) return;
+            e.preventDefault(); // Prevent native scrolling and pinch-to-zoom
+
+            if (e.touches.length === 1 && isPanning) {
+                translateX = e.touches[0].clientX - pStartX;
+                translateY = e.touches[0].clientY - pStartY;
+                updateTransform();
+            } else if (e.touches.length === 2 && initialPinchDistance) {
+                const currentPinchDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+
+                let newScale = initialScale * (currentPinchDistance / initialPinchDistance);
+                newScale = Math.min(Math.max(0.15, newScale), 4);
+                currentScale = newScale;
+                updateTransform();
+            }
+        }, { passive: false });
+
+        chartContainer.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) {
+                initialPinchDistance = null;
+            }
+            if (e.touches.length === 0) {
+                stopPanning();
+            } else if (e.touches.length === 1) {
+                // Recover panning smoothly if one finger is lifted
+                isPanning = true;
+                pStartX = e.touches[0].clientX - translateX;
+                pStartY = e.touches[0].clientY - translateY;
+            }
+        });
+
+        chartContainer.addEventListener('touchcancel', (e) => {
+            initialPinchDistance = null;
+            stopPanning();
+        });
+
+        function zoomIn() {
+            currentScale = Math.min(currentScale * 1.25, 4);
+            updateTransform();
+        }
+
+        function zoomOut() {
+            currentScale = Math.max(currentScale / 1.25, 0.15);
+            updateTransform();
+        }
+
+        function resetZoom() {
+            currentScale = 1;
+            translateX = 0;
+            translateY = 0;
+            updateTransform();
+            setTimeout(() => centerNode('root'), 300);
+        }
+
+        function centerNode(nodeId) {
+            // Wait for DOM to finish rendering and expanding (CSS transitions take 0.3s)
+            setTimeout(() => {
+                const el = document.getElementById('node-' + nodeId);
+                const chartContainer = document.getElementById('chart-container');
+                const treeRootContainer = document.getElementById('tree-root');
+
+                if (!el || !chartContainer || !treeRootContainer) return;
+
+                const elRect = el.getBoundingClientRect();
+                const containerRect = chartContainer.getBoundingClientRect();
+
+                // Calculate center target (put the node safely below the zoom controls)
+                const targetX = containerRect.left + (containerRect.width / 2);
+
+                // On mobile, height is small, so we want to ensure it's pushed down enough 
+                // to avoid the zoom controls (which are at top: 20px, height: 36px)
+                const offsetY = Math.max(80, containerRect.height * 0.25);
+                const targetY = containerRect.top + offsetY;
+
+                // Current node center
+                const currentElX = elRect.left + (elRect.width / 2);
+                const currentElY = elRect.top + (elRect.height / 2);
+
+                const diffX = targetX - currentElX;
+                const diffY = targetY - currentElY;
+
+                // Adjust based on the current scale since diffs are in screen pixels
+                translateX += diffX;
+                translateY += diffY;
+
+                updateTransform();
+            }, 310); // slightly longer than the 0.3s max-height transition
+        }
+
+        // Start app
+        init();
+
+    </script>
+</body>
+
+</html>
